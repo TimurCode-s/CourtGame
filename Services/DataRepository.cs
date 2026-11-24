@@ -23,8 +23,8 @@ namespace CourtGame.Services
                 Images = new List<string> { "defendant1.png", "lawyer1.png", "prosecutor1.png" },
                 Description = "Late one night, a valuable diamond necklace disappeared from the Riverside Museum. The security alarm was triggered at 11:45 PM, and security cameras showed a suspicious figure leaving the building shortly afterward.\r\n\r\nDaniel Carter, a former museum employee, was arrested after his fingerprints were discovered near the display case.\r\n\r\nHowever, Daniel strongly denies the accusations. He claims he was nowhere near the museum that night and believes someone is trying to frame him.\r\n\r\nThe prosecution argues that the fingerprints, security footage, and witness testimony prove his guilt.\r\n\r\nThe defense believes there is more to this story than meets the eye.",
                 Date = "October 14, 2026",
-                Names = new List<string> { "Daniel Carter", "Detective Sarah", "Museum Curator" },
-                Dialogs1 = new List<string> { "Hello, I'm Detective Sarah.", "Hi, I'm Daniel Carter." },
+                Names = new List<string> { "Daniel Carter", "lawyer Sarah", "Museum Curator" },
+                Dialogs1 = new List<string> { "Hello, I'm lawyer Sarah.", "Hi, I'm Daniel Carter." },
                 Dialogs2 = new List<string> { "We need to investigate the crime scene.", "I understand." },
                 Dialogs3 = new List<string> { "The evidence is clear.", "I still maintain my innocence." },
                 Location = "Riverside Museum",
@@ -33,21 +33,21 @@ namespace CourtGame.Services
 
         };
 
-        public static bool AddUser(string Name, string Password, string Email)
+        public static Task<bool> AddUser(string Name, string Password, string Email)
         {
             string pattern = @"^[a-zA-Z0-9]+$";
 
             if (users.Any(u => u.Name == Name) || !Regex.IsMatch(Name, pattern) || users.Any(u => u.Email == Email))
             {
-                return false;
+                return Task.FromResult(false);
             }
             users.Add(new User { Name = Name, Password = Password, Email = Email });
-            return true;
+            return Task.FromResult(true);
         }
 
-        public static bool LoginUser(string Name, string Password, string Email)
+        public static Task<bool> LoginUser(string Name, string Password, string Email)
         {
-            return users.Any(u => u.Name == Name && u.Password == Password && u.Email == Email);
+            return Task.FromResult(users.Any(u => u.Name == Name && u.Password == Password && u.Email == Email));
         }
 
 

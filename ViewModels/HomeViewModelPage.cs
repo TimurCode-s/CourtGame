@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CourtGame.ViewModels
 {
-    public class HomePageViewModel : ViewModelBase
+    public class HomeViewModelPage : ViewModelBase
     {
         #region Commands
         public Command StartCommand { get; }
@@ -16,7 +16,7 @@ namespace CourtGame.ViewModels
         #endregion
 
         #region Constructor 
-        public HomePageViewModel()
+        public HomeViewModelPage()
         {
             StartCommand = new Command(Start_Button);
             OptionCommand = new Command(Option_Button);

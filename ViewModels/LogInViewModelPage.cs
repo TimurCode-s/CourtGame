@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace CourtGame.ViewModels
 {
-    public class RegisterView : ViewModelBase
+    public class LogInViewModelPage : ViewModelBase
     {
         #region Fields 
         private string name = "";
@@ -19,12 +19,12 @@ namespace CourtGame.ViewModels
             set
             {
                 name = value;
-                
+
                 OnPropertyChanged();
             }
         }
 
-        
+
 
 
         private string password = "";
@@ -118,19 +118,22 @@ namespace CourtGame.ViewModels
         #endregion
 
         #region Constructor
-        public RegisterView()
+        public LogInViewModelPage()
         {
-            RegisterCommand = new Command(OnRegisterClicked);
-            LoginCommand = new Command(OnLoginClicked);
-            TogglePasswordCommand = new Command(OnTogglePasswordClicked);
-
+            RegisterCommand = new Command(TryToRegist);
+            LoginCommand = new Command(TryToLogIn);
+            TogglePasswordCommand = new Command(TogglePassword);
         }
         #endregion
         #region Methods
-        private async void OnRegisterClicked()
+        private async void TryToRegist()
+        {
+            await Application.Current.MainPage.Navigation.PushAsync(new Views.RegisterPage());
+
+        }
+        private async void TryToLogIn()
         {
             bool isValid = true;
-
             if (string.IsNullOrWhiteSpace(Password))
             {
                 ErrPassword = true;
@@ -145,37 +148,41 @@ namespace CourtGame.ViewModels
                 ErrName = true;
                 isValid = false;
             }
-            else ErrName = false;
+            else
+            {
+                ErrName = false;
+            }
             if (string.IsNullOrWhiteSpace(Email) || !Email.Contains("@"))
             {
                 ErrEmail = true;
                 isValid = false;
             }
-            else ErrEmail = false;
+            else
+            {
+                ErrEmail = false;
+            }
+
             if (isValid)
             {
-                if (DataRepository.AddUser(Name, Password, Email))
+                if (await DataRepository.LoginUser(Name, Password, Email))
                 {
-                    await Application.Current.MainPage.DisplayAlert("Success", "User registered successfully!", "OK");
-                    await Application.Current.MainPage.Navigation.PushAsync(new Views.LoginPage());
-
+                    await Application.Current.MainPage.DisplayAlert("Login Successful", "Welcome back!", "OK");
+                    await Application.Current.MainPage.Navigation.PushAsync(new Views.HomePage());
                 }
                 else
                 {
-                    await Application.Current.MainPage.DisplayAlert("Failed", "User already exist", "OK");
+                    await Application.Current.MainPage.DisplayAlert("Login Failed", "Try again", "OK");
                 }
             }
-            else await Application.Current.MainPage.DisplayAlert("Failed", "Something went wrong, please check your input", "OK");
+            else
+            {
+                await Application.Current.MainPage.DisplayAlert("Login Failed", "Try again", "OK");
+            }
 
-            isValid = true;
+                isValid = true;
 
         }
-        private async void OnLoginClicked()
-        {
-            // Navigate to login page
-            await Application.Current.MainPage.Navigation.PushAsync(new Views.LoginPage());
-        }
-        private async void OnTogglePasswordClicked()
+        private async void TogglePassword()
         {
             IsPasswordVisible = !IsPasswordVisible;
             if (IsPasswordVisible)
@@ -187,7 +194,8 @@ namespace CourtGame.ViewModels
                 IconVisibility = IconFonts.Visibility_off;
             }
         }
-       
+
         #endregion
     }
 }
+

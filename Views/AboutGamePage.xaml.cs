@@ -7,6 +7,6 @@ public partial class AboutGamePage : ContentPage
 	public AboutGamePage()
 	{
 		InitializeComponent();
-		BindingContext = new AboutGamePageViewModel();
+		BindingContext = new AboutGameViewModelPage();
     }
 }

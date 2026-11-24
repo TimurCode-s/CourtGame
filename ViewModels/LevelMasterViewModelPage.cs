@@ -3,14 +3,14 @@ using CourtGame.Services;
 using CourtGame.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-
 namespace CourtGame.ViewModels
 {
-    public class LevelPageMasterViewModel : ViewModelBase
+    public class LevelMasterViewModelPage : ViewModelBase
     {
         #region Fieds
         int count = 0;
@@ -123,24 +123,29 @@ namespace CourtGame.ViewModels
 
 
         #region Constructor
-        public LevelPageMasterViewModel(int num)
+        public LevelMasterViewModelPage(int num)
         {
             Images = DataRepository.cases[num].Images;
             Dialogs1 = DataRepository.cases[num].Dialogs1;
-            MicroCommand = new Command(OnMicroClicked);
-            DialogCommmand = new Command(OnDialogClicked);
+            MicroCommand = new Command(Micro);
+            DialogCommmand = new Command(WritingDialog);
         }
 
         #endregion
 
         #region Methods
-        public async void OnMicroClicked()
+        public async void Micro()
         {
             Visible = true;
         }
-        public async void OnDialogClicked()
+        public async void WritingDialog()
         {
-            if (count == Dialogs1.Count)
+            if(typing)
+            {
+                return;
+            }
+            DialogText = "";
+            if (count >= Dialogs1.Count)
             {
                 count = 0;
                 Visible = false;
@@ -148,21 +153,18 @@ namespace CourtGame.ViewModels
             else
             {
                 typing = true;
-                for (int i = 0; i < Dialogs1.Count; i++)
-                {
-                    for (int j = 0; j < Dialogs1[i].Length; j++)
-                    {
-                        DialogText += Dialogs1[i][j];
-                        await Task.Delay(50);
-                    }
-                    DialogText = "";
-                }
-                typing = false;
-            }
                 
-            //DialogText = Dialogs1[count];
-
-            //count++;
+                for (int j = 0; j < Dialogs1[count].Length; j++)
+                {
+                    DialogText += Dialogs1[count][j];
+                    await Task.Delay(50);
+                }
+                
+                
+                typing = false;
+                count++;
+            }         
+            
         }
         #endregion
 

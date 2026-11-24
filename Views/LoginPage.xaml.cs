@@ -10,7 +10,7 @@ public partial class LoginPage : ContentPage
 	public LoginPage()
 	{
 		InitializeComponent();
-		BindingContext = new LogInView();
+		BindingContext = new LogInViewModelPage();
     }
 	//public async void OnLoginClicked(object sender, EventArgs e)
 	//{

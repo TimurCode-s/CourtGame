@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace CourtGame.ViewModels
 {
-    class AboutGamePageViewModel : ViewModelBase
+    class AboutGameViewModelPage : ViewModelBase
     {
         #region Fields
 
@@ -18,13 +18,12 @@ namespace CourtGame.ViewModels
     
         #endregion
 
-
         #region Commands
 
         #endregion
 
         #region Constructor
-        public AboutGamePageViewModel()
+        public AboutGameViewModelPage()
         {
             Pictures = new ObservableCollection<string>();
             Pictures.Add("gamepic1.png");
@@ -35,6 +34,5 @@ namespace CourtGame.ViewModels
         #region Methods
         
         #endregion 
-
     }
 }

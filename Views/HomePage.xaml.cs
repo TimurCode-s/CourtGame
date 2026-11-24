@@ -6,7 +6,7 @@ public partial class HomePage : ContentPage
 	public HomePage()
 	{
 		InitializeComponent();
-        BindingContext = new HomePageViewModel();
+        BindingContext = new HomeViewModelPage();
 	}
  //   private async void Start_Button(object sender, EventArgs e)
  //   {

@@ -8,7 +8,7 @@ public partial class LevelPageMaster : ContentPage
 	public LevelPageMaster(int num)
 	{
 		InitializeComponent();
-		BindingContext = new LevelPageMasterViewModel(num);	
+		BindingContext = new LevelMasterViewModelPage(num);	
 
     }
 }
