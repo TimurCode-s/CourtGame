@@ -5,11 +5,38 @@ using System.Text;
 using System.Threading.Tasks;
 using CourtGame.Models;
 using System.Text.RegularExpressions;
+using Firebase.Auth;
+using Firebase.Auth.Providers;
+using Firebase.Database;
+using Firebase.Database.Query;
+using User = CourtGame.Models.User;
 
 namespace CourtGame.Services
 {
     internal class DataRepository
     {
+        private static FirebaseAuthClient authConnectionClient;
+        private static FirebaseClient fireBaseConnectionClient;
+        
+        //
+        //,
+
+        public static void Init()
+        {
+            var config = new FirebaseAuthConfig {
+
+                ApiKey = "AIzaSyCb6tRTBIsoq9F55RW-N2ZyIA9JIJ0FynI",
+                AuthDomain = "database-5bc43.firebaseapp.com",
+                Providers = new FirebaseAuthProvider[]
+                {
+                    new EmailProvider()
+                },
+
+            };
+            authConnectionClient = new FirebaseAuthClient(config);
+
+
+        }
         public static List<User> users { get; set; } = new List<User>()
         {
              new User { Name = "Timur", Password = "1234", Email = "fe@gmail.com"},
