@@ -125,8 +125,9 @@ namespace CourtGame.ViewModels
         #region Constructor
         public LevelMasterViewModelPage(int num)
         {
-            Images = DataRepository.cases[num].Images;
-            Dialogs1 = DataRepository.cases[num].Dialogs1;
+            Case jcase = DataRepository.GetCaseAccordingCaseID(num);
+            Images = jcase.Images;
+            Dialogs1 = jcase.Dialogs1;
             MicroCommand = new Command(Micro);
             DialogCommmand = new Command(WritingDialog);
         }

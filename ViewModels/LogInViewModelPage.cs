@@ -164,7 +164,7 @@ namespace CourtGame.ViewModels
 
             if (isValid)
             {
-                if (await DataRepository.LoginUser(Name, Password, Email))
+                if (await DataRepository.TryToLogIn(Email, Password))
                 {
                     await Application.Current.MainPage.DisplayAlert("Login Successful", "Welcome back!", "OK");
                     await Application.Current.MainPage.Navigation.PushAsync(new Views.HomePage());
