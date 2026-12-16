@@ -7,6 +7,7 @@
 
         <HorizontalStackLayout Grid.Row="0">
             <Button Command="{Binding Level1Command}" Text="1"></Button>
+            <Button Command="{Binding Level2Command}" Text="2"></Button>
         </HorizontalStackLayout>
         
         <VerticalStackLayout Grid.Row="1">

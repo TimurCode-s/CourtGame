@@ -118,6 +118,7 @@ namespace CourtGame.ViewModels
         #region Commands
         public Command MicroCommand { get; set; }
         public Command DialogCommmand { get; set; }
+        public Command BookWithCaseCommand { get; set; }
 
         #endregion
 
@@ -130,6 +131,7 @@ namespace CourtGame.ViewModels
             Dialogs1 = jcase.Dialogs1;
             MicroCommand = new Command(Micro);
             DialogCommmand = new Command(WritingDialog);
+            BookWithCaseCommand = new Command(FolderWithCase);
         }
 
         #endregion
@@ -139,6 +141,11 @@ namespace CourtGame.ViewModels
         {
             Visible = true;
         }
+        public async void FolderWithCase()
+        {
+            
+        }
+        
         public async void WritingDialog()
         {
             if(typing)

@@ -17,25 +17,33 @@ namespace CourtGame.ViewModels
         #region Commands
         public Command GoBackCommand { get; set; }
         public Command Level1Command { get; set; }
+        public Command Level2Command { get; set; }
+        
         #endregion
 
         #region Constructor
         public LevelPageViewModel()
         {
-            GoBackCommand = new Command(GoBack_Clicked);
-            Level1Command = new Command(Level1_Clicked);
+            GoBackCommand = new Command(GoBack);
+            Level1Command = new Command(Level1);
+            Level2Command = new Command(Level2);
         }
         #endregion
 
         #region Methods
-        private async void GoBack_Clicked()
+        private async void GoBack()
         {
             await Application.Current.MainPage.Navigation.PopAsync();
         }
-        private async void Level1_Clicked()
+        private async void Level1()
         {
             await Application.Current.MainPage.Navigation.PushAsync(new LevelPageMaster(0));
         }
+        private async void Level2()
+        {
+            await Application.Current.MainPage.Navigation.PushAsync(new LevelPageMaster(1));
+        }
+        
         #endregion
     }
 }
