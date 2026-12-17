@@ -25,7 +25,7 @@
                 AbsoluteLayout.LayoutBounds="0.68,0.46,0.12,0.2"
                 AbsoluteLayout.LayoutFlags="All" 
                 BackgroundColor="Transparent"/>
-            
+
             <ImageButton Source="micro.png"
                 Style="{StaticResource MMD}"
                 Aspect="AspectFit"
@@ -34,7 +34,13 @@
                 BackgroundColor="Transparent"
                 Command="{Binding MicroCommand}" />
 
-            <ImageButton Source="" Command="{Binding FolderWithCaseCommand}"></ImageButton>
+            <ImageButton Source="folder.png" 
+                         BackgroundColor="Transparent"
+                         Aspect="AspectFit"
+                         Command="{Binding FolderWithCaseCommand}"
+                         WidthRequest="250"
+                         AbsoluteLayout.LayoutBounds="0.9,0.95,0.15,0.2"
+                         AbsoluteLayout.LayoutFlags="All" />
 
         </AbsoluteLayout>
         <Grid VerticalOptions="End"
@@ -42,7 +48,7 @@
             HeightRequest="350"
             WidthRequest="1000"
             Margin="25,0,25,20"
-            IsVisible="{Binding Visible}">
+            IsVisible="{Binding DialogWindowVisible}">
 
             
             <ImageButton Source="dialogwindow.png" Aspect="Fill" BackgroundColor="Transparent" Command="{Binding DialogCommmand}"/>
@@ -57,5 +63,82 @@
                  />   
 
         </Grid>
+
+        <Grid  IsVisible="{Binding IsFolderVisible}"
+                BackgroundColor="#99000000"
+                ZIndex="10">
+
+            <!-- Folder and its contents share the same size -->
+            <Grid 
+                WidthRequest="1120"
+                HeightRequest="620"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+
+                <Image Source="opened_folder.png"
+                   Aspect="Fill"/>
+
+                <!-- LEFT PAGE: CASE DESCRIPTION -->
+                <ScrollView 
+                    Grid.Column="0"
+                    Margin="100,85,610,45"
+                    VerticalScrollBarVisibility="Never">
+
+                    <VerticalStackLayout Spacing="12">
+
+                        <Label 
+                            Text="CASE DESCRIPTION"
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            TextColor="#542D1E"
+                            HorizontalTextAlignment="Center"/>
+
+                        <Label 
+                            Text="{Binding Description}"
+                            FontSize="16"
+                            TextColor="#542D1E"
+                            LineBreakMode="WordWrap"/>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+                <!-- RIGHT PAGE: CASE INFORMATION -->
+                <VerticalStackLayout
+                    Margin="600,85,71,370"
+                    Spacing="5">
+
+                    <Label Text="CASE INFORMATION"
+                       FontSize="17"
+                       FontAttributes="Bold"
+                       TextColor="#542D1E"
+                       HorizontalTextAlignment="Center"/>
+
+                    <Label Text="{Binding Date, StringFormat='Date: {0}'}"
+                       
+                       FontSize="20"
+                       TextColor="#542D1E"/>
+
+                    <Label Text="{Binding Location, StringFormat='Location: {0}'}"
+                       FontSize="20"
+                       TextColor="#542D1E"/>
+
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- CLOSE BUTTON -->
+            <Button Text="X"
+                WidthRequest="45"
+                HeightRequest="45"
+                BackgroundColor="#542D1E"
+                TextColor="White"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Margin="20"
+                Command="{Binding CloseFolderCommand}"/>
+
+        </Grid>
+
+
     </Grid>
 </ContentPage>
