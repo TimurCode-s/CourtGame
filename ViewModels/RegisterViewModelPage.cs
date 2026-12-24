@@ -152,18 +152,23 @@ namespace CourtGame.ViewModels
                 isValid = false;
             }
             else ErrEmail = false;
-            if (isValid)
-            {
-                //if (await DataRepository.AddUser(Name, Password, Email))
-                //{
-                //    await Application.Current.MainPage.DisplayAlert("Success", "User registered successfully!", "OK");
-                //    await Application.Current.MainPage.Navigation.PushAsync(new Views.LoginPage());
+            //if (isValid)
+            //{
+            //    //if (await DataRepository.AddUser(Name, Password, Email))
+            //    //{
+            //    //    await Application.Current.MainPage.DisplayAlert("Success", "User registered successfully!", "OK");
+            //    //    await Application.Current.MainPage.Navigation.PushAsync(new Views.LoginPage());
 
-                //}
-                //else
-                //{
-                //    await Application.Current.MainPage.DisplayAlert("Failed", "User already exist", "OK");
-                //}
+            //    //}
+            //    //else
+            //    //{
+            //    //    await Application.Current.MainPage.DisplayAlert("Failed", "User already exist", "OK");
+            //    //}
+            //}
+            if(await DataRepository.TryToRegist(Email, Password))
+            {
+                await Application.Current.MainPage.DisplayAlert("Success", "User registered successfully!", "OK");
+                await Application.Current.MainPage.Navigation.PushAsync(new Views.LoginPage());
             }
             else await Application.Current.MainPage.DisplayAlert("Failed", "Something went wrong, please check your input", "OK");
 

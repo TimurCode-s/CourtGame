@@ -27,6 +27,10 @@
     <ShellContent
         Title="About Game"
         ContentTemplate="{DataTemplate local:AboutGamePage}" />
+    <ShellContent
+        
+        Title="Account"
+        ContentTemplate="{DataTemplate local:AccountPage}" />
 
     
 

@@ -12,6 +12,7 @@ namespace CourtGame.Models
         public string Name { get; set; }
        
         public string Email { get; set; }
-        public int Cases { get; set; }
+        public Behavior Behavior { get; set; }
+
     }
 }

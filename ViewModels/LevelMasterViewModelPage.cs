@@ -3,7 +3,7 @@ using CourtGame.Services;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using NAudio.Wave;
+
 
 namespace CourtGame.ViewModels
 {
@@ -201,14 +201,14 @@ namespace CourtGame.ViewModels
         private async void FolderWithCase()
         {
             IsFolderVisible = true;
-            using var audioFile = new AudioFileReader("myfile.mp3");
-            using var player = new WasapiPlayerBuilder().Build();
-            player.Init(audioFile);
-            player.Play();
-            while (player.PlaybackState == PlaybackState.Playing)
-            {
-                Thread.Sleep(500);
-            }
+            //using var audioFile = new AudioFileReader
+            //using var player = new WasapiPlayerBuilder().Build();
+            //player.Init(audioFile);
+            //player.Play();
+            //while (player.PlaybackState == PlaybackState.Playing)
+            //{
+            //    Thread.Sleep(500);
+            //}
         }
 
         private async void CloseFolder()
