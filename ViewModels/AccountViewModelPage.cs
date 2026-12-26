@@ -33,14 +33,15 @@ namespace CourtGame.ViewModels
         public AccountViewModelPage()
         {
             
-            Text = User.Email + " u are " + DataRepository.authUser.Behavior.behavior + " and " + DataRepository.authUser.Behavior.justice;
+           // Still needs to be fixed
+           Text = $"Welcome {DataRepository.authUser.Name}!\nYour email is: {DataRepository.authUser.Email}\nYour behavior is: {DataRepository.authUser.Behavior}\nYour justice is: {DataRepository.authUser.Justice}";
 
             _ = UpdateUserInfo();
         }
         public async Task UpdateUserInfo()
         {
-            var fb_user = await DataRepository.fireBaseConnectionClient.Child("users").Child(DataRepository.uuidForAcc).OnceSingleAsync<FB_User>();
-            DataRepository.fireBaseConnectionClient.Child("users").Child(DataRepository.uuidForAcc).PutAsync(new FB_User
+            var fb_user = await DataRepository.fireBaseConnectionClient.Child("users").Child(DataRepository.authUser.Id).OnceSingleAsync<FB_User>();
+            DataRepository.fireBaseConnectionClient.Child("users").Child(DataRepository.authUser.Id).PutAsync(new FB_User
             {
                 email = DataRepository.authUser.Email
             });

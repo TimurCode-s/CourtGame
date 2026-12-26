@@ -24,9 +24,6 @@ namespace CourtGame.ViewModels
             }
         }
 
-        
-
-
         private string password = "";
         public string Password
         {
@@ -126,15 +123,13 @@ namespace CourtGame.ViewModels
 
         }
         #endregion
+
         #region Methods
         private async void TryToRegist()
         {
-            bool isValid = true;
-
             if (string.IsNullOrWhiteSpace(Password))
             {
                 ErrPassword = true;
-                isValid = false;
             }
             else
             {
@@ -143,36 +138,20 @@ namespace CourtGame.ViewModels
             if (string.IsNullOrWhiteSpace(Name))
             {
                 ErrName = true;
-                isValid = false;
             }
             else ErrName = false;
             if (string.IsNullOrWhiteSpace(Email) || !Email.Contains("@"))
             {
                 ErrEmail = true;
-                isValid = false;
             }
             else ErrEmail = false;
-            //if (isValid)
-            //{
-            //    //if (await DataRepository.AddUser(Name, Password, Email))
-            //    //{
-            //    //    await Application.Current.MainPage.DisplayAlert("Success", "User registered successfully!", "OK");
-            //    //    await Application.Current.MainPage.Navigation.PushAsync(new Views.LoginPage());
-
-            //    //}
-            //    //else
-            //    //{
-            //    //    await Application.Current.MainPage.DisplayAlert("Failed", "User already exist", "OK");
-            //    //}
-            //}
-            if(await DataRepository.TryToRegist(Email, Password))
+            
+            if(await DataRepository.TryToRegist(Email, Password, Name))
             {
                 await Application.Current.MainPage.DisplayAlert("Success", "User registered successfully!", "OK");
                 await Application.Current.MainPage.Navigation.PushAsync(new Views.LoginPage());
             }
             else await Application.Current.MainPage.DisplayAlert("Failed", "Something went wrong, please check your input", "OK");
-
-            isValid = true;
 
         }
         private async void TryToLogIn()

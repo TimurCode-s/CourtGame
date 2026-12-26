@@ -1,36 +1,23 @@
 {
   "users": {
-    "eCzpzvQsnDSTN4QbLpJLffSOwNG3": {
-      "name": "Timur",
-      "cases": 3
-    },
+    "RAFfdmWjc5aQZhFNdURh4nntP8n1": {
+      "email": "admin@gmail.com",
+      "name": "boss"
+      
 
-    "JEJGAcvogbSXs8tnsZBUhCQSWMR2": {
-      "name": "Ilya",
-      "cases": 13
-    },
-    "N6tNPV6ZiGdixqrCLbgOfBI1SEt2": {
-      "name": "eva",
-        "cases": 1
     }
-
-
   },
 
   "judgesbehaviors": {
-    "eCzpzvQsnDSTN4QbLpJLffSOwNG3": {
-      "justice": "so so",
-      "behavior": "very kind"
-    },
-    "JEJGAcvogbSXs8tnsZBUhCQSWMR2": {
-      "justice": "very fair",
-      "behavior": "agressive"
-    },
-    "N6tNPV6ZiGdixqrCLbgOfBI1SEt2": {
-      "justice": "very fair",
-      "behavior": "agressive"
-    }
+    "justice": "good",
+    "behavior": "agressive"
+
+
   }
 
 
+
+
+  
+    
 }

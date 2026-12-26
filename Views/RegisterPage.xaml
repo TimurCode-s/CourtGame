@@ -132,30 +132,7 @@
                                  Grid.Row="1"
                                 />
                         </VerticalStackLayout>
-
-                        <!-- Date of birth -->
-                        <Label
-                            Text="Date of birth"
-                            FontSize="14"
-                            FontAttributes="Bold"
-                            TextColor="#FFF3E7"
-                            Margin="2,2,0,0" />
-
-                        <VerticalStackLayout Spacing="4">
-                            <Border
-                                Stroke="#8C6049"
-                                StrokeThickness="2"
-                                StrokeShape="RoundRectangle 28"
-                                Padding="12,5">
-
-                                <DatePicker
-                                    x:Name="BirthdayPicker"
-                                    Format="dd MMM yyyy"
-                                    TextColor="#FFF3E7"
-                                    BackgroundColor="Transparent"
-                                    MaximumDate="{Binding Source={x:Reference ThisPage}, Path=Today}" />
-                            </Border>
-                        </VerticalStackLayout>
+                    
                         <Label Text="Already have an account?" TextColor="White" HorizontalOptions="Center"></Label>
                         <Button Command="{Binding LoginCommand}" Text="Log in" BackgroundColor="Transparent" Style="{x:StaticResource Tranbutt}"></Button>
 

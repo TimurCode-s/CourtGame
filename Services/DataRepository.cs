@@ -1,4 +1,5 @@
-﻿using CourtGame.Models;
+﻿using com.sun.tools.javac.util;
+using CourtGame.Models;
 using Firebase.Auth;
 using Firebase.Auth.Providers;
 using Firebase.Database;
@@ -20,8 +21,6 @@ namespace CourtGame.Services
         public static FirebaseClient fireBaseConnectionClient;
 
         public static User authUser = new User();
-        public static string uuidForAcc = string.Empty;
-        private static CourtGame.Models.Behavior authBehavior = new CourtGame.Models.Behavior();
         
         public static void Init()
         {
@@ -46,6 +45,7 @@ namespace CourtGame.Services
         }
         public class FB_User
         {
+            public string name { get; set; }
             public string behavior { get; set; }
             public string justice { get; set; }
             public string email { get; set; }
@@ -55,7 +55,7 @@ namespace CourtGame.Services
         public static async Task<bool> TryToLogIn(string email, string password)
         {
             email = email.ToLower();
-            if (email == null || password == null)
+            if (password == null || email == null)
             {
                 return false;
             }
@@ -64,43 +64,48 @@ namespace CourtGame.Services
                 var respond = await authConnectionClient.SignInWithEmailAndPasswordAsync(email, password);
                 string uuid = respond.User.Uid;
 
-                uuidForAcc = uuid;// Store the UUID for later use
+                var fb_user = await fireBaseConnectionClient.Child("users").Child(uuid).OnceSingleAsync<FB_User>();
 
                 authUser.Id = uuid;
                 authUser.Email = email;
+                authUser.Name = fb_user.name;
                 
-
-                var fb_user = await fireBaseConnectionClient.Child("users").Child(uuidForAcc).OnceSingleAsync<FB_User>();
-
                 var fb_behavior = await fireBaseConnectionClient.Child("judgesbehaviors").Child(uuid).OnceSingleAsync<FB_User>();
-                authBehavior.behavior = fb_behavior.behavior;
-                authBehavior.justice = fb_behavior.justice;
-
+                authUser.Behavior = fb_behavior.behavior;
+                authUser.Justice = fb_behavior.justice;
 
                 return true;
-
             }
             catch (Exception ex)
             {
                 return false;
             }
         }
-        public static async Task<bool> TryToRegist(string email, string password)
+        public static async Task<bool> TryToRegist(string email, string password, string name)
         {
             email = email.ToLower();
-            if (email == null || password == null)
+            if(password == null || email == null || name == null)
             {
                 return false;
             }
             try
             {
                 var newUser = await authConnectionClient.CreateUserWithEmailAndPasswordAsync(email, password);
+               
                 string uuid = newUser.User.Uid;
+
                 await fireBaseConnectionClient.Child("users").Child(uuid).PutAsync(new FB_User
                 {
-                    //put sht here
+                    email = email,
+                    name = name,
 
-    
+                });
+
+                await fireBaseConnectionClient.Child("judgesbehaviors").Child(uuid).PutAsync(new FB_User
+                {
+                    behavior = "",
+                    justice = ""
+
                 });                                                                             
 
 
@@ -111,8 +116,6 @@ namespace CourtGame.Services
             {
                 return false;
             }
-
-
         }
 
         public static Case GetCaseAccordingCaseID(int caseID)

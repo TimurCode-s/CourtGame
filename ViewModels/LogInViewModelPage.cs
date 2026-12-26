@@ -12,21 +12,6 @@ namespace CourtGame.ViewModels
     public class LogInViewModelPage : ViewModelBase
     {
         #region Fields 
-        private string name = "";
-        public string Name
-        {
-            get { return name; }
-            set
-            {
-                name = value;
-
-                OnPropertyChanged();
-            }
-        }
-
-
-
-
         private string password = "";
         public string Password
         {
@@ -133,53 +118,33 @@ namespace CourtGame.ViewModels
         }
         private async void TryToLogIn()
         {
-            bool isValid = true;
             if (string.IsNullOrWhiteSpace(Password))
             {
                 ErrPassword = true;
-                isValid = false;
             }
             else
             {
                 ErrPassword = false;
-            }
-            if (string.IsNullOrWhiteSpace(Name))
-            {
-                ErrName = true;
-                isValid = false;
-            }
-            else
-            {
-                ErrName = false;
-            }
+            } 
             if (string.IsNullOrWhiteSpace(Email) || !Email.Contains("@"))
             {
                 ErrEmail = true;
-                isValid = false;
             }
             else
             {
                 ErrEmail = false;
             }
 
-            if (isValid)
+            if (await DataRepository.TryToLogIn(Email, Password))
             {
-                if (await DataRepository.TryToLogIn(Email, Password))
-                {
-                    await Application.Current.MainPage.DisplayAlert("Login Successful", "Welcome back!", "OK");
-                    await Application.Current.MainPage.Navigation.PushAsync(new Views.HomePage());
-                }
-                else
-                {
-                    await Application.Current.MainPage.DisplayAlert("Login Failed", "Try again", "OK");
-                }
+                await Application.Current.MainPage.DisplayAlert("Login Successful", "Welcome back!", "OK");
+                await Application.Current.MainPage.Navigation.PushAsync(new Views.HomePage());
             }
             else
             {
                 await Application.Current.MainPage.DisplayAlert("Login Failed", "Try again", "OK");
             }
-
-                isValid = true;
+            
 
         }
         private async void TogglePassword()
