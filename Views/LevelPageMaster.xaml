@@ -42,7 +42,145 @@
                          AbsoluteLayout.LayoutBounds="0.9,0.95,0.15,0.2"
                          AbsoluteLayout.LayoutFlags="All" />
 
+            <ImageButton Source="green_book.png"
+                         BackgroundColor="Transparent"
+                         Aspect="AspectFit"
+                         Command="{Binding BookWithLawsCommand}"
+                         AbsoluteLayout.LayoutBounds="0.05,0.9,0.5,0.28"
+                         AbsoluteLayout.LayoutFlags="All"/>
+
         </AbsoluteLayout>
+
+
+
+
+       
+<Grid IsVisible="{Binding IsBookVisible}"
+      BackgroundColor="#99000000"
+      ZIndex="10">
+
+    <!-- CRIME CATEGORIES -->
+    <VerticalStackLayout
+        WidthRequest="190"
+        Spacing="12"
+        HorizontalOptions="Start"
+        VerticalOptions="Center"
+        Margin="25,0,0,0">
+
+        <Label Text="CRIME CATEGORIES"
+               FontSize="18"
+               FontAttributes="Bold"
+               TextColor="#FFCC80"
+               HorizontalTextAlignment="Center"/>
+
+        <Button Text="Theft"
+                Command="{Binding ShowCrimeCommand}"
+                CommandParameter="Theft"
+                BackgroundColor="#542D1E"
+                TextColor="#FFF3E7"/>
+
+        <Button Text="Murder"
+                Command="{Binding ShowCrimeCommand}"
+                CommandParameter="Murder"
+                BackgroundColor="#542D1E"
+                TextColor="#FFF3E7"/>
+
+        <Button Text="Assault"
+                Command="{Binding ShowCrimeCommand}"
+                CommandParameter="Assault"
+                BackgroundColor="#542D1E"
+                TextColor="#FFF3E7"/>
+
+        <Button Text="Robbery"
+                Command="{Binding ShowCrimeCommand}"
+                CommandParameter="Robbery"
+                BackgroundColor="#542D1E"
+                TextColor="#FFF3E7"/>
+
+        <Button Text="Fraud"
+                Command="{Binding ShowCrimeCommand}"
+                CommandParameter="Fraud"
+                BackgroundColor="#542D1E"
+                TextColor="#FFF3E7"/>
+
+    </VerticalStackLayout>
+
+    <!-- OPEN BOOK -->
+    <Grid WidthRequest="1400"
+          HeightRequest="800"
+          HorizontalOptions="Center"
+          VerticalOptions="Center">
+
+        <Image Source="opened_book.png"
+               Aspect="Fill"/>
+
+        <!-- LEFT PAGE -->
+        <VerticalStackLayout
+            Margin="110,90,610,70"
+            Spacing="15">
+
+            <Label Text="{Binding CrimeTitle}"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="#542D1E"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="DEFINITION"
+                   FontSize="17"
+                   FontAttributes="Bold"
+                   TextColor="#8B572A"/>
+
+            <Label Text="{Binding CrimeDescription}"
+                   FontSize="15"
+                   TextColor="#542D1E"
+                   LineBreakMode="WordWrap"/>
+
+            <Label Text="EXAMPLES"
+                   FontSize="17"
+                   FontAttributes="Bold"
+                   TextColor="#8B572A"/>
+
+            <Label Text="{Binding CrimeExamples}"
+                   FontSize="15"
+                   TextColor="#542D1E"
+                   LineBreakMode="WordWrap"/>
+
+        </VerticalStackLayout>
+
+        <!-- RIGHT PAGE -->
+        <VerticalStackLayout
+            Margin="590,90,100,70"
+            Spacing="15">
+
+            <Label Text="PUNISHMENT"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="#542D1E"
+                   HorizontalTextAlignment="Center"/>
+
+            <Label Text="{Binding CrimePunishment}"
+                   FontSize="16"
+                   TextColor="#542D1E"
+                   LineBreakMode="WordWrap"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
+
+    <!-- CLOSE BUTTON -->
+    <Button Text="X"
+            WidthRequest="45"
+            HeightRequest="45"
+            BackgroundColor="#542D1E"
+            TextColor="White"
+            HorizontalOptions="End"
+            VerticalOptions="Start"
+            Margin="20"
+            Command="{Binding CloseBookCommand}"/>
+
+</Grid>
+
+
         <Grid VerticalOptions="End"
             HorizontalOptions="Fill"
             HeightRequest="350"
@@ -64,6 +202,7 @@
 
         </Grid>
 
+        
         <Grid  IsVisible="{Binding IsFolderVisible}"
                 BackgroundColor="#99000000"
                 ZIndex="10">
@@ -113,8 +252,7 @@
                        TextColor="#542D1E"
                        HorizontalTextAlignment="Center"/>
 
-                    <Label Text="{Binding Date, StringFormat='Date: {0}'}"
-                       
+                    <Label Text="{Binding Date, StringFormat='Date: {0}'}"               
                        FontSize="20"
                        TextColor="#542D1E"/>
 

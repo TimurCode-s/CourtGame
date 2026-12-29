@@ -14,9 +14,8 @@ namespace CourtGame.Models
         public string Location { get; set; }
         public string Date { get; set; }
         public List<string> Names { get; set; }
-        public List<string> Dialogs1 { get; set; }
-        public List<string> Dialogs2 { get; set; }
-        public List<string> Dialogs3 { get; set; }
+        public List<string> Dialogs { get; set; }
+
         
 
     }
