@@ -50,9 +50,9 @@ namespace CourtGame.ViewModels
             }
         }
 
-        private List<string> dialogs;
+        private List<DialogLine> dialogs;
 
-        public List<string> Dialogs
+        public List<DialogLine> Dialogs
         {
             get => dialogs;
             set
@@ -181,6 +181,18 @@ namespace CourtGame.ViewModels
                 OnPropertyChanged();
             }
         }
+        private string speakerName;
+
+        public string SpeakerName
+        {
+            get => speakerName;
+            set
+            {
+                speakerName = value;
+                OnPropertyChanged();
+            }
+        }
+
 
         #endregion
 
@@ -203,9 +215,94 @@ namespace CourtGame.ViewModels
         public LevelMasterViewModelPage(int num)
         {
             Case jcase = DataRepository.GetCaseAccordingCaseID(num);
+            Dialogs = new List<DialogLine>
+            {
+                new DialogLine
+                {
+                    SpeakerName = "The Judge",
+                    Text = "Daniel, you're accused of stealing a diamond necklace. What happened that night?"
+                },
 
+                new DialogLine
+                {
+                    SpeakerName = "Daniel Carter",
+                    Text = "I didn't steal anything. I was at home that night."
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "Sarah Williams",
+                    Text = "Daniel had already left his job at the museum several weeks before the theft."
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "The Judge",
+                    Text = "Then why were your fingerprints found near the display case?"
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "Daniel Carter",
+                    Text = "I used to work there. My fingerprints could have been left months ago."
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "Sarah Williams",
+                    Text = "Finding fingerprints doesn't prove when they were left."
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "The Judge",
+                    Text = "Did you have access to the museum after leaving your job?"
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "Daniel Carter",
+                    Text = "No. I returned my employee card when I left."
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "Sarah Williams",
+                    Text = "We should check the security footage from that night."
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "Daniel Carter",
+                    Text = "A few days before the theft, I saw someone acting strangely near the display case."
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "The Judge",
+                    Text = "Did you recognize that person?"
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "Daniel Carter",
+                    Text = "Not clearly, but I might recognize them if I see the footage."
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "Sarah Williams",
+                    Text = "The footage could help us find out who really stole the necklace."
+                },
+
+                new DialogLine
+                {
+                    SpeakerName = "The Judge",
+                    Text = "Then let's examine the security footage."
+                }
+            };
             Images = jcase.Images;
-            Dialogs = jcase.Dialogs;
+           
             Description = jcase.Description;
             Date = jcase.Date;
             Location = jcase.Location;
@@ -329,7 +426,11 @@ namespace CourtGame.ViewModels
         {
             IsBookVisible = true;
         }
-
+        //private async void GetSpeakerName(string name)
+        //{
+        //    SpeakerName = 
+        //}
+        
         private async void FolderWithCase()
         {
             IsFolderVisible = true;
@@ -347,7 +448,11 @@ namespace CourtGame.ViewModels
         {
             IsFolderVisible = false;
         }
-
+        private async void GetSpeakerName()
+        {
+          
+        }
+        
         private async void WritingDialog()
         {
             if (typing)
@@ -369,10 +474,10 @@ namespace CourtGame.ViewModels
             else
             {
                 typing = true;
-
-                for (int j = 0; j < Dialogs[count].Length; j++)
+                SpeakerName = Dialogs[count].SpeakerName;
+                for (int j = 0; j < Dialogs[count].Text.Length; j++)
                 {
-                    DialogText += Dialogs[count][j];
+                    DialogText += Dialogs[count].Text[j];
 
                     await Task.Delay(50);
                 }

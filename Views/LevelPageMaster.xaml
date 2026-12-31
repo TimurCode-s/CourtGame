@@ -44,6 +44,7 @@
 
             <ImageButton Source="green_book.png"
                          BackgroundColor="Transparent"
+                         WidthRequest="250"
                          Aspect="AspectFit"
                          Command="{Binding BookWithLawsCommand}"
                          AbsoluteLayout.LayoutBounds="0.05,0.9,0.5,0.28"
@@ -106,8 +107,8 @@
     </VerticalStackLayout>
 
     <!-- OPEN BOOK -->
-    <Grid WidthRequest="1400"
-          HeightRequest="800"
+    <Grid WidthRequest="1000"
+          HeightRequest="550"
           HorizontalOptions="Center"
           VerticalOptions="Center">
 
@@ -116,7 +117,7 @@
 
         <!-- LEFT PAGE -->
         <VerticalStackLayout
-            Margin="110,90,610,70"
+            Margin="170,35,535,45"
             Spacing="15">
 
             <Label Text="{Binding CrimeTitle}"
@@ -149,7 +150,7 @@
 
         <!-- RIGHT PAGE -->
         <VerticalStackLayout
-            Margin="590,90,100,70"
+            Margin="560, 35, 200,145"
             Spacing="15">
 
             <Label Text="PUNISHMENT"
@@ -189,16 +190,26 @@
             IsVisible="{Binding DialogWindowVisible}">
 
             
-            <ImageButton Source="dialogwindow.png" Aspect="Fill" BackgroundColor="Transparent" Command="{Binding DialogCommmand}"/>
+            <ImageButton Source="dialogwindow.png"
+                         Aspect="Fill" BackgroundColor="Transparent"
+                         Command="{Binding DialogCommmand}"/>
 
+            <Label Text="{Binding SpeakerName}"
+                   TextColor="White"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Start"
+                   Margin="100,120,0,0"
+                   ZIndex="2"/>
+            
             <!-- Dialogue text -->
             <Label Text="{Binding DialogText}"
-                 TextColor="#211711"
-                 FontSize="20"
-                 Margin="35,20,65,20"
-                 VerticalOptions="Center"
-                 HorizontalOptions="Start" 
-                 />   
+                   TextColor="#211711"
+                   FontSize="20"
+                   Margin="35,20,65,20"
+                   VerticalOptions="Center"
+                   HorizontalOptions="Start"/>   
 
         </Grid>
 

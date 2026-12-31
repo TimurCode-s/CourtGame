@@ -126,23 +126,70 @@ namespace CourtGame.Services
         public static List<Case> cases { get; set; } = new List<Case>()
         {
             new Case {
-                Images = new List<string> { "defendant1.png", "lawyer1.png", "prosecutor1.png" },
-                Description = "Late one night, a valuable diamond necklace disappeared from the Riverside Museum. The security alarm was triggered at 11:45 PM, and security cameras showed a suspicious figure leaving the building shortly afterward.\r\n\r\nDaniel Carter, a former museum employee, was arrested after his fingerprints were discovered near the display case.\r\n\r\nHowever, Daniel strongly denies the accusations. He claims he was nowhere near the museum that night and believes someone is trying to frame him.\r\n\r\nThe prosecution argues that the fingerprints, security footage, and witness testimony prove his guilt.\r\n\r\nThe defense believes there is more to this story than meets the eye.",
+                Images = new List<string>
+                {
+                    "defendant1.png",
+                    "lawyer1.png",
+                    "prosecutor1.png"
+                },
+
+                Description = "Late one night, a valuable diamond necklace disappeared from the Riverside Museum. The security alarm was triggered at 11:45 PM. Daniel Carter, a former museum employee, was arrested after his fingerprints were discovered near the display case. Daniel denies the accusations and believes someone is trying to frame him.",
+
                 Date = "October 14, 2026",
-                Names = new List<string> { "Daniel Carter", "lawyer Sarah", "Museum Curator" },
-                Dialogs = new List<string> { "Hello, I'm lawyer Sarah.", "Hi, I'm Daniel Carter." },
+
                 Location = "Riverside Museum",
-            },
-            new Case {
-                Images = new List<string> { "defendant1.png", "lawyer1.png", "prosecutor1.png" },
-                Description = "Late one night, a valuable diamond necklace disappeared from the Riverside Museum. The security alarm was triggered at 11:45 PM, and security cameras showed a suspicious figure leaving the building shortly afterward.\r\n\r\nDaniel Carter, a former museum employee, was arrested after his fingerprints were discovered near the display case.\r\n\r\nHowever, Daniel strongly denies the accusations. He claims he was nowhere near the museum that night and believes someone is trying to frame him.\r\n\r\nThe prosecution argues that the fingerprints, security footage, and witness testimony prove his guilt.\r\n\r\nThe defense believes there is more to this story than meets the eye.",
-                Date = "October 14, 2026",
-                Names = new List<string> { "Max Power", "lawyer Sarah", "Museum Curator" },
-                Dialogs = new List<string> { "Hello, I'm Max Power.", "Hi, I'm Daniel Carter." },
-                Location = "Riverside Museum",
+
+                Characters = new List<Character>
+                {
+                    new Character
+                    {
+                        Name = "The Judge",
+
+                        Description = "A fair and experienced judge who controls the trial, questions witnesses and makes the final decision.",
+
+                        Dialogs = new List<string>
+                        {
+                            "Where were you on the night of October 14?",
+                            "Ms. Williams, do you have evidence supporting your client?",
+                            "The court will examine this information carefully."
+                        }
+                    },
+
+                    new Character
+                    {
+                        Name = "Sarah Williams",
+
+                        Description = "Daniel's defense lawyer. She is intelligent, confident and determined to prove that her client is innocent.",
+
+                        Dialogs = new List<string>
+                        {
+                            "Good morning, Your Honor. I represent Daniel Carter.",
+                            "My client strongly denies the accusations.",
+                            "Daniel, where were you on the night of the theft?",
+                            "So you were no longer employed at the museum?",
+                            "Your Honor, we believe the fingerprints may have been left months before the theft.",
+                            "We would like to examine the security footage again."
+                        }
+                    },
+
+                    new Character
+                    {
+                        Name = "Daniel Carter",
+
+                        Description = "A former museum employee accused of stealing a diamond necklace. He is nervous and frustrated but insists that he is innocent.",
+
+                        Dialogs = new List<string>
+                        {
+                            "Good morning, Your Honor. I hope I can prove that I'm innocent.",
+                            "I was at home that night. I didn't enter the museum.",
+                            "I had already left my job weeks before the theft.",
+                            "My fingerprints could have been left there months ago!",
+                            "Your Honor, there's something else I haven't mentioned.",
+                            "I saw someone acting strangely near the display case a few days before the theft."
+                        }
+                    }
+                }
             }
-
-
         };
     }
 }
