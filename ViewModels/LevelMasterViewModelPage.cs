@@ -193,9 +193,75 @@ namespace CourtGame.ViewModels
             }
         }
 
+        private string suspectName;
+        public string SuspectName
+        {
+            get => suspectName;
+            set
+            {
+                suspectName = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string suspectDescription;
+        public string SuspectDescription
+        {
+            get => suspectDescription;
+            set
+            {
+                suspectDescription = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string suspectImage;
+        public string SuspectImage
+        {
+            get => suspectImage;
+            set
+            {
+                suspectImage = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string lawyerName;
+        public string LawyerName
+        {
+            get => lawyerName;
+            set
+            {
+                lawyerName = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string lawyerDescription;
+        public string LawyerDescription
+        {
+            get => lawyerDescription;
+            set
+            {
+                lawyerDescription = value;
+                OnPropertyChanged();
+            }
+        }
+
+        private string lawyerImage;
+        public string LawyerImage
+        {
+            get => lawyerImage;
+            set
+            {
+                lawyerImage = value;
+                OnPropertyChanged();
+            }
+        }
+        
+
 
         #endregion
-
 
         #region Commands
 
@@ -208,7 +274,6 @@ namespace CourtGame.ViewModels
         public Command ShowCrimeCommand { get; set; }
 
         #endregion
-
 
         #region Constructor
 
@@ -306,6 +371,12 @@ namespace CourtGame.ViewModels
             Description = jcase.Description;
             Date = jcase.Date;
             Location = jcase.Location;
+            SuspectName = jcase.Characters[2].Name;
+            SuspectDescription = jcase.Characters[2].Description;
+
+            LawyerName = jcase.Characters[1].Name;
+            LawyerDescription = jcase.Characters[1].Description;
+
 
             MicroCommand = new Command(Micro);
             DialogCommmand = new Command(WritingDialog);
@@ -317,7 +388,6 @@ namespace CourtGame.ViewModels
         }
 
         #endregion
-
 
         #region Methods
         public async void ShowCrime(string crime)
